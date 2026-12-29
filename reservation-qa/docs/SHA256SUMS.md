@@ -2,7 +2,7 @@
 
 > 由 `reservation-qa/scripts/manifest.ps1` 只读生成；本文件列出交付源码/脚本/文档与仓库基线文件（README/LICENSE/.gitignore/.github）的 SHA-256，供完整性复核。
 
-- 生成时间（本地）：2026-12-29 14:22:59 +08:00
+- 生成时间（本地）：2026-12-29 14:32:17 +08:00
 - 生成命令：`pwsh -NoProfile -File scripts\manifest.ps1 -RunId fix03`
 - 基准目录（相对路径相对于此）：项目根（含 `reservation-qa/` 与只读上游快照 `jiangnan-travel/` 的父目录；不在清单中记录本机绝对路径）
 - 覆盖范围：① `reservation-qa/` 下全部交付文件（递归）；② 项目根级发布文件：`README.md`、`.gitignore`、`LICENSE`（存在时纳入）；③ `.github/` 下发布工作流（存在时纳入）
@@ -10,14 +10,14 @@
 - 排除文件：凭据类 `*.cnf`/`*.env`/`*.pem`/`*.key`（防御性，不读取、不哈希）；清单自身 `reservation-qa/docs/SHA256SUMS.md` 及本次输出文件
 - 不纳入（本地归档与运行证据，不入库、不参与哈希）：`_local_archive/`、`jiangnan-travel/`（上游只读快照，独立 git 仓库）、`reservation-qa/evidence/`
 - 实际排除：目录 （无）；文件 `reservation-qa/docs/SHA256SUMS.md (清单自身)`
-- 文件数：80；总字节数：856423
+- 文件数：80；总字节数：849466
 
 | 相对路径 | 字节数 | SHA-256 |
 |---|---:|---|
 | `.github/workflows/ci.yml` | 1979 | `f4be64ae82cd635a27e4498230ef6f552fef35059b43db7e1d467dd0c5034e29` |
 | `.gitignore` | 780 | `e58d7c15db41fc361a113deaba2e92a7ca1f387f1d27df27ceb2fee4a545f3be` |
 | `LICENSE` | 1570 | `d7dda446adc7942acbe1a80706b8f2181ea56cedb8451e0a560651de96c2ea66` |
-| `README.md` | 10439 | `48a9c61a521489a7ff73c3e192763af3d00986e88e9dac211fd0d785874e4b45` |
+| `README.md` | 7830 | `bd115038f24facfedef971db5d1e9fbd74947457157aa5c25bc425761791e44a` |
 | `reservation-qa/docs/contract.md` | 55242 | `881d67fff85d064acaf77192961abd5b4871739685285b6c9d607f9ce08e2add` |
 | `reservation-qa/docs/diff-upstream.md` | 25240 | `6196a5ed14c22e641e5a2964da44e043dbc39cdb5059615e699f99a8abd53916` |
 | `reservation-qa/docs/env-notes.md` | 13861 | `62fd3c2b59b85bb6a67690dc076b1b281759381937400efa51d63d65f17de4a0` |
@@ -32,7 +32,7 @@
 | `reservation-qa/fixtures/k11-snapshots/bad4-duplicate-id.json` | 1261 | `57544ff93d010a1dfcd55b6fbc9d468aafee524a706731b5412af22220233bb1` |
 | `reservation-qa/fixtures/k11-snapshots/base.json` | 1002 | `252491b3ee197bdb428c124c37dfc69c586d157df49ebcc78e26be8146667eb3` |
 | `reservation-qa/pom.xml` | 5006 | `c667135ee658aac827c0bf346be60cca55433f530953675992464685e7a66c70` |
-| `reservation-qa/README.md` | 10983 | `4c04d1b6b1bf56e6627e5e45d51187b77adc184709c7660e975b12ee27487bd7` |
+| `reservation-qa/README.md` | 6635 | `c3f296955150570b80c65d83670195a37c400fae191b2d17e9a0ab0be3847c24` |
 | `reservation-qa/scripts/_common.ps1` | 42280 | `debbfddd2687b1d14a65fe25256bd4bf63a8644613731cf2adc179c24e6582b2` |
 | `reservation-qa/scripts/check-snapshot.ps1` | 3456 | `5f9d7ffe2dd71a97911e53bb862043f37b3c5f33bc9675e7125b0663ccc4cc6b` |
 | `reservation-qa/scripts/ci-local.ps1` | 2993 | `b6fabd12107bac30c50bb2227e04b2e739e10512559aad49edd4a01da385ad60` |
