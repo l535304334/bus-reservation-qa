@@ -1,0 +1,35 @@
+# ============================================================
+# bus-reservation-qa — Git 忽略规则
+# 跟踪范围：README.md、LICENSE、.gitignore、.github/workflows/ci.yml 与
+# reservation-qa/**（target、运行产物、secrets 除外；fixtures/ 为脱敏夹具）。
+# ============================================================
+
+# --- 构建产物 ---
+reservation-qa/target/
+**/target/
+*.class
+
+# --- 运行实例凭据与本机配置（绝不入库） ---
+secrets/
+**/secrets/
+*.cnf
+*.env
+*.pem
+*.key
+
+# --- 运行产物与日志 ---
+*.log
+reservation-qa/reports/
+reservation-qa/evidence/
+karate-qa-runs/
+
+# --- 本地归档与只读上游快照 ---
+/_local_archive/
+/jiangnan-travel/
+
+# --- 编辑器 / IDE / 系统 ---
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db

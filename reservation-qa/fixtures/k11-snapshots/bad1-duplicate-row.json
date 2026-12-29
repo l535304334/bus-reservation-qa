@@ -1,0 +1,48 @@
+{
+  "caseId" : "K11",
+  "round" : 1,
+  "lineId" : 9001,
+  "scheduleId" : 9001,
+  "lineName" : "QA-K11",
+  "departTime" : "08:00:00",
+  "arriveTime" : "09:00:00",
+  "ledgerReadOk" : true,
+  "scheduleFound" : true,
+  "attemptsPresent" : true,
+  "ticketCount" : 2,
+  "initialRemaining" : 2,
+  "initialExistingRows" : 0,
+  "finalRemaining" : 0,
+  "scheduleStatus" : 1,
+  "lineStatus" : 1,
+  "rows" : [ {
+    "id" : 101,
+    "userId" : 7001,
+    "scheduleId" : 9001
+  }, {
+    "id" : 102,
+    "userId" : 7001,
+    "scheduleId" : 9001
+  } ],
+  "attempts" : [ {
+    "role" : "A",
+    "phase" : "reserve",
+    "outcome" : "SUCCESS",
+    "httpStatus" : 200,
+    "businessCode" : 200,
+    "reservationId" : 101,
+    "allowClientError" : false,
+    "expectClientError" : false,
+    "errorClass" : null
+  } ],
+  "userLabels" : {
+    "7001" : "A"
+  },
+  "detail" : { },
+  "history" : { },
+  "expectZeroWrites" : false,
+  "expectRetired" : false,
+  "expectedWinnerCount" : 1,
+  "expectLoserOutcome" : null,
+  "enforceAttemptOutcome" : true
+}

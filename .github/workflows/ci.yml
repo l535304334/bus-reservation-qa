@@ -1,0 +1,55 @@
+name: qa-offline-checks
+
+# 离线可复现检查：K11 快照判定（Oracle）+ 发布仓库敏感信息扫描 + 测试代码编译。
+# 需要 MySQL/Redis/后端的完整 K01–K12、限流/超时探针与出站连接抽样不在本工作流内，
+# 由 start.ps1 + verify.ps1 -Suite full/selftest/probe 在本地隔离实例执行。
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  snapshot-and-share-scan:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up JDK 17 (Temurin)
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+
+      - name: Pre-fetch Maven dependencies (online)
+        shell: pwsh
+        run: mvn -B -ntp -f reservation-qa/pom.xml test-compile
+
+      - name: K11 快照判定（base accepted + 4 份坏快照 rejected，离线 Maven）
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $script = 'reservation-qa/scripts/check-snapshot.ps1'
+          $base = 'reservation-qa/fixtures/k11-snapshots'
+          & pwsh -NoProfile -File $script -File "$base/base.json" -Expect accepted
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+          foreach ($n in @('bad1-duplicate-row.json', 'bad2-remaining.json', 'bad3-cross-user.json', 'bad4-duplicate-id.json')) {
+            & pwsh -NoProfile -File $script -File "$base/$n" -Expect rejected
+            if ($LASTEXITCODE -ne 0) { exit 1 }
+          }
+
+      - name: 发布仓库敏感信息扫描（share-scan，期望 0 命中）
+        shell: pwsh
+        run: |
+          & pwsh -NoProfile -File reservation-qa/scripts/share-scan.ps1 -Out reservation-qa/target/ci-share-scan.txt
+          exit $LASTEXITCODE
+
+      - name: 上传扫描报告
+        uses: actions/upload-artifact@v4
+        with:
+          name: ci-share-scan
+          path: reservation-qa/target/ci-share-scan.txt
