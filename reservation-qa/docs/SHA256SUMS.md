@@ -2,7 +2,7 @@
 
 > 由 `reservation-qa/scripts/manifest.ps1` 只读生成；本文件列出交付源码/脚本/文档与仓库基线文件（README/LICENSE/.gitignore/.github）的 SHA-256，供完整性复核。
 
-- 生成时间（本地）：2026-12-29 14:32:17 +08:00
+- 生成时间（本地）：2026-12-29 14:36:57 +08:00
 - 生成命令：`pwsh -NoProfile -File scripts\manifest.ps1 -RunId fix03`
 - 基准目录（相对路径相对于此）：项目根（含 `reservation-qa/` 与只读上游快照 `jiangnan-travel/` 的父目录；不在清单中记录本机绝对路径）
 - 覆盖范围：① `reservation-qa/` 下全部交付文件（递归）；② 项目根级发布文件：`README.md`、`.gitignore`、`LICENSE`（存在时纳入）；③ `.github/` 下发布工作流（存在时纳入）
@@ -10,14 +10,16 @@
 - 排除文件：凭据类 `*.cnf`/`*.env`/`*.pem`/`*.key`（防御性，不读取、不哈希）；清单自身 `reservation-qa/docs/SHA256SUMS.md` 及本次输出文件
 - 不纳入（本地归档与运行证据，不入库、不参与哈希）：`_local_archive/`、`jiangnan-travel/`（上游只读快照，独立 git 仓库）、`reservation-qa/evidence/`
 - 实际排除：目录 （无）；文件 `reservation-qa/docs/SHA256SUMS.md (清单自身)`
-- 文件数：80；总字节数：849466
+- 文件数：82；总字节数：1260255
 
 | 相对路径 | 字节数 | SHA-256 |
 |---|---:|---|
 | `.github/workflows/ci.yml` | 1979 | `f4be64ae82cd635a27e4498230ef6f552fef35059b43db7e1d467dd0c5034e29` |
 | `.gitignore` | 780 | `e58d7c15db41fc361a113deaba2e92a7ca1f387f1d27df27ceb2fee4a545f3be` |
 | `LICENSE` | 1570 | `d7dda446adc7942acbe1a80706b8f2181ea56cedb8451e0a560651de96c2ea66` |
-| `README.md` | 7830 | `bd115038f24facfedef971db5d1e9fbd74947457157aa5c25bc425761791e44a` |
+| `README.md` | 11253 | `6722aee26119170524ffcf0e8cfc5281af5ea1f47fb6434cd0892620cc1aecfd` |
+| `reservation-qa/docs/assets/report-k11-latency.png` | 202694 | `1411fcac2383972d302fd663e4afd237ddb8cc48cd0f0417a192e2989412ee2e` |
+| `reservation-qa/docs/assets/report-overview.png` | 204672 | `543a4941cb2f576cbe8a2d82709c28a441618fc90803941430d9523400a55fa0` |
 | `reservation-qa/docs/contract.md` | 55242 | `881d67fff85d064acaf77192961abd5b4871739685285b6c9d607f9ce08e2add` |
 | `reservation-qa/docs/diff-upstream.md` | 25240 | `6196a5ed14c22e641e5a2964da44e043dbc39cdb5059615e699f99a8abd53916` |
 | `reservation-qa/docs/env-notes.md` | 13861 | `62fd3c2b59b85bb6a67690dc076b1b281759381937400efa51d63d65f17de4a0` |
